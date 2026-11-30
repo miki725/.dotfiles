@@ -1,3 +1,12 @@
+-- helm chart templates are go templates so yaml parser and yamlls report errors on every {{ }}.
+-- only inside a chart: templates/ next to Chart.yaml. "helm" matches the treesitter parser name
+local helm_template = function(path)
+    local chart = path:match("^(.*)/templates/")
+    if chart and vim.uv.fs_stat(chart .. "/Chart.yaml") then
+        return "helm"
+    end
+end
+
 vim.filetype.add({
     extension = {
         nc = "c",
@@ -28,5 +37,14 @@ vim.filetype.add({
         -- .Makefile, .Makefile.local etc. are not native
         -- .*prefix required: [^/] makes has_slash=true so match runs against full path, not tail
         [".*%.Makefile[^/]*"] = "make",
+        -- priority so these win over the yaml extension. falls through to yaml outside a chart
+        [".*/templates/.*%.ya?ml"] = {
+            helm_template,
+            { priority = 10 },
+        },
+        [".*/templates/.*%.tpl"] = {
+            helm_template,
+            { priority = 10 },
+        },
     },
 })
