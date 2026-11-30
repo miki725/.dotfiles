@@ -205,6 +205,22 @@ return {
                 clangd = {},
                 gopls = {},
                 graphql = {},
+                -- .Values/.Chart/.Release completion and go to definition into values.yaml.
+                -- runs yamlls on rendered templates with the k8s schema, CRDs like ApplicationSet
+                -- come from the datreeio catalog by apiVersion/kind
+                helm_ls = {
+                    settings = {
+                        ["helm-ls"] = {
+                            yamlls = {
+                                config = {
+                                    -- helm-ls default, repeated as config replaces it
+                                    schemas = { kubernetes = "templates/**" },
+                                    kubernetesCRDStore = { enable = true },
+                                },
+                            },
+                        },
+                    },
+                },
                 lua_ls = {
                     -- https://github.com/LunarVim/LunarVim/issues/4049#issuecomment-1634539474
                     -- nested list has equal priority so nvim config root wins over dotfiles .git.

@@ -199,6 +199,7 @@ devcloud: mise/aws-cli
 # devcloud: yay/chart-testing
 devcloud: mise/eksctl
 devcloud: mise/helm
+devcloud: mise/helm-ls # helm template language server
 devcloud: mise/istioctl
 devcloud: mise/k9s
 # devcloud: yay/knative-client-bin
