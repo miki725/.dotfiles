@@ -1,8 +1,8 @@
 #!/bin/sh
 # tmux-resurrect hooks to resume claude conversations in the same panes
-# save: dump @claude_session and @claude_cwd pane options (set by hooks/state.sh) next to the resurrect save
+# save: dump @claude_session and @claude_cwds pane options (set by hooks/state.sh) next to the resurrect save
 # restore: run claude --resume in each restored pane which is still sitting at a shell prompt
-# and put back @claude_cwd as on resume claude only knows its session root
+# and put back @claude_cwds and @claude_cwd (its first dir) as on resume claude only knows its session root
 # session:window.pane targets are stable across resurrect unlike pane ids
 file=${XDG_STATE_HOME:-$HOME/.local/state}/tmux/claude-sessions
 tab=$(printf '\t')
@@ -16,17 +16,21 @@ case "$1" in
         ;;
     save)
         mkdir -p "$(dirname "$file")"
-        # tab separated as dirs and session names can have spaces. cwd last as it can be empty. panes without claude start with a tab
-        tmux list-panes -a -F "#{@claude_session}$tab#{session_name}:#{window_index}.#{pane_index}$tab#{@claude_cwd}" \
+        # tab separated as dirs and session names can have spaces. cwds last as they can be empty and are tab separated too.
+        # panes without claude start with a tab. @claude_cwd for panes whose claude started before @claude_cwds existed
+        tmux list-panes -a -F "#{@claude_session}$tab#{session_name}:#{window_index}.#{pane_index}$tab#{?#{@claude_cwds},#{@claude_cwds},#{@claude_cwd}}" \
             | grep -v "^$tab" > "$file.tmp"
         mv "$file.tmp" "$file"
         ;;
     restore)
         [ -f "$file" ] || exit 0
-        while IFS=$tab read -r session target cwd; do
+        while IFS=$tab read -r session target cwds; do
             case "$(tmux display -p -t "$target" '#{pane_current_command}' 2> /dev/null)" in
                 zsh | bash | sh | fish)
-                    [ -n "$cwd" ] && tmux set -p -t "$target" @claude_cwd "$cwd"
+                    if [ -n "$cwds" ]; then
+                        tmux set -p -t "$target" @claude_cwd "${cwds%%"$tab"*}"
+                        tmux set -p -t "$target" @claude_cwds "$cwds"
+                    fi
                     tmux send-keys -t "$target" "claude --resume $session" Enter
                     ;;
             esac

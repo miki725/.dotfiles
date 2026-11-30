@@ -6,6 +6,7 @@
 # otherwise when turn ends only ring the bell as claude might be just done
 # which clears on visiting the window unlike @claude
 # also keep the dir claude works in (its last worktree) in the @claude_cwd pane option so other panes can follow it
+# and the unique dirs it worked in, most recent first, in @claude_cwds
 [ -n "$TMUX" ] || exit 0
 
 input=$(cat)
@@ -93,7 +94,19 @@ track_cwd() {
     else
         return
     fi
+    [ "$dir" = "$prev" ] && return
     tmux set -p -t "$TMUX_PANE" @claude_cwd "$dir"
+    # tab separated as option values are single line in resurrect.sh saves
+    cwds=$(
+        { printf '%s\n' "$dir"; tmux display -p -t "$TMUX_PANE" '#{@claude_cwds}' | tr '\t' '\n'; } \
+            | awk 'NF && !seen[$0]++' \
+            | while read -r old; do
+                [ -d "$old" ] && printf '%s\n' "$old"
+            done \
+            | head -n 20 \
+            | paste -s -d '\t' -
+    )
+    tmux set -p -t "$TMUX_PANE" @claude_cwds "$cwds"
 }
 
 case "$1" in
@@ -137,6 +150,7 @@ if [ "$state" = clear ]; then
     # /clear starts a new session right away which usually continues in the same worktree
     if ! printf '%s' "$input" | jq -e '.reason == "clear"' > /dev/null 2>&1; then
         tmux set -pu -t "$TMUX_PANE" @claude_cwd
+        tmux set -pu -t "$TMUX_PANE" @claude_cwds
     fi
 else
     tmux set -p -t "$TMUX_PANE" @claude_state "$state"
