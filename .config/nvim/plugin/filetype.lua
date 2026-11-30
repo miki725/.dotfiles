@@ -9,6 +9,11 @@ vim.filetype.add({
         tf = "terraform",
         -- native maps tfvars to "terraform-vars" which breaks treesitter/LSP
         tfvars = "terraform",
+        -- foo.Caddyfile; otherwise falls back to conf. "caddy" matches the treesitter parser name
+        Caddyfile = "caddy",
+    },
+    filename = {
+        Caddyfile = "caddy",
     },
     pattern = {
         -- Jinja2 templates: match the base extension before .j2
