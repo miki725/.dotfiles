@@ -11,6 +11,17 @@ return {
             },
         },
         config = function()
+            -- dockerfile from the fork until https://github.com/camdencheek/tree-sitter-dockerfile/pull/74 merges
+            -- (ARG with an empty default, `ARG FOO=`, breaks highlighting for the rest of the file)
+            vim.api.nvim_create_autocmd("User", {
+                pattern = "TSUpdate",
+                callback = function()
+                    local info = require("nvim-treesitter.parsers").dockerfile.install_info
+                    info.url = "https://github.com/miki725/tree-sitter-dockerfile"
+                    info.revision = "42e8653791bd6d59518bd1c285bade0a48470e47"
+                end,
+            })
+
             require("nvim-treesitter").setup({})
 
             vim.api.nvim_create_user_command("TSInstalled", function()
