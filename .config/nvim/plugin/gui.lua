@@ -18,6 +18,9 @@ if vim.g.neovide then
     vim.keymap.set({ "n", "v", "s", "x", "o", "i", "l", "c", "t" }, "<D-v>", function()
         vim.api.nvim_paste(vim.fn.getreg("+"), true, -1)
     end, { desc = "Paste system clipboard [neovide]" })
+    -- alt+esc leaves terminal mode since esc itself is needed by TUIs like claude code.
+    -- cmd+esc would be nicer but neovide never passes it to nvim
+    vim.keymap.set("t", "<M-Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode [neovide]" })
 
     -- files dragged into neovide open with cwd ~ so cd into the first file's git repo
     -- unless the file is already under cwd; later files leave cwd alone.
