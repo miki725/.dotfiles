@@ -7,6 +7,8 @@ gui:
   expandFocusedSidePanel: true
   expandedSidePanelWeight: 5
 git:
+  # hide whitespace-only changes in diffs (toggle with ctrl+w)
+  ignoreWhitespaceInDiffView: true
   diffRenderers:
     - colorArg: always
       command: if command -v delta >/dev/null; then delta --paging=never --max-line-distance=0.3; else cat; fi

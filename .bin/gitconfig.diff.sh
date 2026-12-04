@@ -34,4 +34,6 @@ cat <<EOF
     conflictstyle = diff3
 [diff]
     colorMoved = default
+    # still detect moved code when it was re-indented
+    colorMovedWS = allow-indentation-change
 EOF
