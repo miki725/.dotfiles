@@ -77,7 +77,8 @@ return {
                 nav("[H", "prev", "unstaged", "Goto previous unstaged git hunk [GitSigns]")
 
                 -- Actions
-                map("n", "<leader>hs", gs.stage_hunk, { desc = "Stage Hunk [GitSigns]" })
+                -- stage_hunk on a staged hunk unstages it
+                map("n", "<leader>hs", gs.stage_hunk, { desc = "Stage/unstage hunk [GitSigns]" })
                 map("n", "<leader>hr", gs.reset_hunk, { desc = "Reset Hunk [GitSigns]" })
                 map("v", "<leader>hs", function()
                     gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
@@ -86,7 +87,7 @@ return {
                     gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
                 end, { desc = "Reset selection [GitSigns]" })
                 map("n", "<leader>hS", gs.stage_buffer, { desc = "Stage buffer [GitSigns]" })
-                map("n", "<leader>hu", gs.undo_stage_hunk, { desc = "Undo stage hunk [GitSigns]" })
+                map("n", "<leader>hu", gs.stage_hunk, { desc = "Unstage hunk under cursor [GitSigns]" })
                 map("n", "<leader>hR", gs.reset_buffer, { desc = "Reset buffer [GitSigns]" })
                 map("n", "<leader>hp", gs.preview_hunk, { desc = "Preview hunk diff [GitSigns]" })
                 map("n", "<leader>hb", function()
@@ -106,6 +107,10 @@ return {
                 map("n", "<leader>hD", function()
                     gs.diffthis("~")
                 end, { desc = "Diff buffer against last commit [GitSigns]" })
+                -- deleted lines of all hunks in buffer as virtual lines.
+                -- gitsigns deprecated toggle_deleted/show_deleted for preview_hunk_inline (<leader>hi)
+                -- which only shows hunk under cursor until it moves. kept as nothing else renders
+                -- them buffer-wide with syntax highlighting. if gitsigns removes it, delete this toggle
                 Snacks.toggle
                     .new({
                         id = "git_deleted",
@@ -116,6 +121,7 @@ return {
                         set = gs.toggle_deleted,
                     })
                     :map("<leader>tD", { buffer = bufnr })
+                map("n", "<leader>hi", gs.preview_hunk_inline, { desc = "Preview hunk inline [GitSigns]" })
 
                 -- Text object
                 map({ "o", "x" }, "ih", ":<C-U>Gitsigns select_hunk<CR>", { desc = "Select hunk [GitSigns]" })
