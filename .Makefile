@@ -61,6 +61,7 @@ all:: fish
 all:: tmux
 all:: git
 all:: gpg
+all:: vault
 	$(MAKE) $(OPTIONS) upgrade tidy
 
 ##@ Setup
@@ -169,6 +170,14 @@ ifneq "$(SYSTEMD)" ""
 else
 /etc/ssh/sshd_config:
 endif
+
+vault:  ## setup vault cli config
+## generates .vault pointing token_helper at .bin/vault-token-helper
+## (per-server tokens for vtx). absolute path as vault does not expand ~/$HOME
+vault: .vault
+
+.vault: .bin/vault-token-helper
+	echo 'token_helper = "$(CURDIR)/$<"' > $@
 
 ssh:  ## setup ssh to allow ssh from gpg key
 ## authorizes github public keys in .ssh/authorized_keys

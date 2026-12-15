@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Vault CLI token helper: one directory per VAULT_ADDR in ~/.vault-tokens/,
+# holding the address (so vtx can list servers) and its token.
+set -euo pipefail
+root="$HOME/.vault-tokens"
+mkdir -p "$root"
+chmod 700 "$root"
+addr="${VAULT_ADDR:-https://127.0.0.1:8200}"
+dir="$root/$(printf '%s' "$addr" | sed -E 's#^https?://##; s#[^A-Za-z0-9.-]#_#g')"
+case "${1:-}" in
+  get)   [ -f "$dir/token" ] && cat "$dir/token" || true ;;
+  store) umask 077; mkdir -p "$dir"; printf '%s\n' "$addr" > "$dir/addr"; cat > "$dir/token" ;;
+  erase) rm -rf "$dir" ;;
+  *)     echo "usage: $0 get|store|erase" >&2; exit 1 ;;
+esac

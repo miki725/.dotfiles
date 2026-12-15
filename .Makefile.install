@@ -197,6 +197,7 @@ devcloud: mise/aws-cli
 # devcloud: yay/aws-session-manager-plugin
 # devcloud: pypi/certbot
 # devcloud: yay/chart-testing
+devcloud: mise/gcloud
 devcloud: mise/eksctl
 devcloud: mise/helm
 devcloud: mise/helm-ls # helm template language server
@@ -211,6 +212,7 @@ devcloud: krew/neat # strip noise from kubectl -o yaml
 devcloud: krew/resource-capacity # kube-capacity - requests/limits vs usage
 devcloud: krew/tree # show objects owned by a resource
 devcloud: mise/stern # k8s multi-pod logging
+devcloud: mise/vault # vault cli, see vtx and .bin/vault-token-helper
 
 devpy: ## python dev tools
 devpy: pypi/basedpyright
