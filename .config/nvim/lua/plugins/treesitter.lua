@@ -56,7 +56,7 @@ return {
                     -- buffers loaded in the background get folds once shown
                     vim.api.nvim_create_autocmd("BufWinEnter", {
                         group = vim.api.nvim_create_augroup("treesitter_folds_" .. buf, {}),
-                        buffer = buf,
+                        buf = buf,
                         callback = function()
                             set_folds(0)
                         end,

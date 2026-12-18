@@ -61,7 +61,7 @@ return {
 
                 local function map(mode, l, r, opts)
                     opts = opts or {}
-                    opts.buffer = bufnr
+                    opts.buf = bufnr
                     vim.keymap.set(mode, l, r, opts)
                 end
 
@@ -102,7 +102,7 @@ return {
                         end,
                         set = gs.toggle_current_line_blame,
                     })
-                    :map("<leader>tb", { buffer = bufnr })
+                    :map("<leader>tb", { buf = bufnr })
                 map("n", "<leader>hd", gs.diffthis, { desc = "Diff buffer against git index [GitSigns]" })
                 map("n", "<leader>hD", function()
                     gs.diffthis("~")
@@ -120,7 +120,7 @@ return {
                         end,
                         set = gs.toggle_deleted,
                     })
-                    :map("<leader>tD", { buffer = bufnr })
+                    :map("<leader>tD", { buf = bufnr })
                 map("n", "<leader>hi", gs.preview_hunk_inline, { desc = "Preview hunk inline [GitSigns]" })
 
                 -- Text object

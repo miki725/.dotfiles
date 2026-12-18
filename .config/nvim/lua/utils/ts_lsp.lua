@@ -23,7 +23,7 @@ local capabilities = {
 
 -- definition node at request position from the buffer language provider
 local find_definition = function(params)
-    local bufnr = vim.uri_to_bufnr(params.textDocument.uri)
+    local bufnr = vim.uri.to_buf(params.textDocument.uri)
     local lang = vim.treesitter.language.get_lang(vim.bo[bufnr].filetype)
     local provider = lang and M.providers[lang]
     if not provider or not provider.definition then
