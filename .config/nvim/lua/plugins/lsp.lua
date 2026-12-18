@@ -22,21 +22,6 @@ local on_attach = function()
         end,
     })
 
-    -- nvim only clears pull diagnostics of a detached server when no other pull server remains
-    -- so restarting basedpyright next to ruff kept its old diagnostics as duplicates
-    vim.api.nvim_create_autocmd("LspDetach", {
-        group = vim.api.nvim_create_augroup("LspClearPullDiagnostics", { clear = true }),
-        callback = function(ev)
-            local client = vim.lsp.get_client_by_id(ev.data.client_id)
-            local prefix = ("nvim.lsp.%s.%d."):format(client and client.name or "unknown", ev.data.client_id)
-            for id, ns in pairs(vim.diagnostic.get_namespaces()) do
-                if vim.startswith(ns.name, prefix) then
-                    vim.diagnostic.reset(id, ev.buf)
-                end
-            end
-        end,
-    })
-
     Snacks.util.lsp.on(function(bufnr, client)
         -- servers which finish starting after <leader>tl disabled them
         if vim.b[bufnr].lsp_detached then
