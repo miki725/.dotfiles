@@ -3,7 +3,7 @@ vim.o.number = true
 -- highlight current line
 vim.o.cursorline = true
 -- show right margin at 120 chars
-vim.opt.colorcolumn = { 120 }
+vim.opt.colorcolumn = { "120" }
 
 -- right margin just past editorconfig max_line_length like editorconfig-vim did.
 -- built-in editorconfig only sets textwidth and records applied properties in b:editorconfig
