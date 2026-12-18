@@ -86,8 +86,8 @@ for key, lookup in pairs(names) do
     end, { desc = lookup.desc })
 end
 
--- briefly highlight yanked text (e.g. yaw, yap)
-vim.api.nvim_create_autocmd("TextYankPost", {
+-- briefly highlight yanked and pasted text (e.g. yaw, yap, p)
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
     group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
     callback = function()
         vim.hl.hl_op({ higroup = "Search", timeout = 250 })

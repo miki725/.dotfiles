@@ -11,5 +11,5 @@ vim.opt_local.spell = true
 
 -- align new lines with list item text (treesitter indent keeps the bullet's level)
 -- only reindent on new lines, not when typing ":" or "#"
-vim.opt_local.indentexpr = "v:lua.require'utils.markdown'.indent()"
+vim.opt_local.indentexpr = require("utils.markdown").indent
 vim.opt_local.indentkeys = "!^F,o,O"

@@ -41,13 +41,13 @@ return {
                 end
                 -- markdown sets its own list-aware indentexpr in ftplugin/markdown.lua
                 if vim.bo[buf].filetype ~= "markdown" and vim.treesitter.query.get(lang, "indents") then
-                    vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                    vim.bo[buf].indentexpr = require("nvim-treesitter").indentexpr
                 end
                 if vim.treesitter.query.get(lang, "folds") then
                     vim.b[buf].treesitter_folds = true
                     local function set_folds(win)
                         vim.wo[win][0].foldmethod = "expr"
-                        vim.wo[win][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+                        vim.wo[win][0].foldexpr = vim.treesitter.foldexpr
                         vim.wo[win][0].foldenable = false
                     end
                     for _, win in ipairs(vim.fn.win_findbuf(buf)) do
